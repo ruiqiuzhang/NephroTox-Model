@@ -64,6 +64,6 @@ python source/scripts/export_binary_count_tables.py --results reference/modeling
 
 ## Manuscript and deployment versions
 
-The [frozen protocol](reference/modeling/protocol.json) identifies the stratified random partitions and fixed configurations used for this manuscript. An earlier public protocol described structure-group isolation and nested candidate selection for a separate experiment.
+The [frozen protocol](reference/modeling/protocol.json) identifies the stratified random partitions and fixed configurations used for this manuscript.
 
-On 24 November 2026, the [website introduction](https://nephro.toxic-ai.cn/introduction) described the 1,673-compound study. The [online service](https://nephro.toxic-ai.cn/api/v1/health) reported version 1.0.0. Its [deployment metadata](https://nephro.toxic-ai.cn/api/v1/models) described a 1,853-compound cohort with 1,482 development and 371 test compounds. The [model lock](reference/modeling/model_lock.json) identifies the 43 original manuscript weights included here.
+The [NephroTox online platform](https://nephro.toxic-ai.cn) uses the archived manuscript model artifacts from this study. The study dataset contains 1,673 compounds: 842 nephrotoxicity-positive and 831 reference-negative compounds. The manuscript evaluation used 1,338 development compounds and 335 held-out test compounds. The [model lock](reference/modeling/model_lock.json) records the identifiers and SHA-256 hashes of the 43 archived manuscript models included in this repository.
