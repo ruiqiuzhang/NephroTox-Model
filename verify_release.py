@@ -128,8 +128,16 @@ def verify_workbook(path):
         max_diff = 0.0
         count = 0
         model_hashes = {m["model_id"]: m["model_sha256"] for m in read_json(MODELS / "model_lock.json")["models"]}
-        for sheet, name in (("Data4 OOF Probabilities", "oof_predictions.csv"),
-                            ("Data5 Test Probabilities", "test_predictions.csv")):
+        submitted = ("Data5 OOF Probabilities", "Data6 Test Probabilities")
+        legacy = ("Data4 OOF Probabilities", "Data5 Test Probabilities")
+        titles = set(workbook.sheetnames)
+        if titles.issuperset(submitted):
+            probability_sheets = submitted
+        elif titles.issuperset(legacy):
+            probability_sheets = legacy
+        else:
+            raise ValueError(f"Expected a complete pair of probability worksheets: {submitted} or {legacy}")
+        for sheet, name in zip(probability_sheets, ("oof_predictions.csv", "test_predictions.csv")):
             reference = {(r["compound_id"], r["model_id"]): float(r["probability"])
                          for r in read_csv(MODELS / "reports" / name)}
             rows = iter(workbook[sheet].values)

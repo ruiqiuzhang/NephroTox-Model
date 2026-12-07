@@ -49,14 +49,23 @@ The original fits read a workbook. The [public CSV](source/data/NephroTox_Modeli
 
 ## Verify the supplied files and results
 
-The following commands use Python's standard library. They check the package and model locks and recalculate the reported ROC-AUC, average precision, Brier score and confusion counts from the archived predictions.
+Run these commands from the root of a complete checkout. The first checks the repository files against the checksum manifest for that revision and verifies the model locks. The second recalculates ROC-AUC, average precision, Brier score and confusion counts from the archived predictions. Both use Python's standard library.
 
 ```sh
 python verify_release.py
 python verify_model_metrics.py
 ```
 
-To check the separate supplementary workbook, pass `--workbook "../Supplementary Material/NephroTox_Supplementary_Data.xlsx"` to each command, using its actual location. The archived [inference check](validation/checkpoint_inference.json) covers all 43 final models and all 335 held-out compounds. The following command regenerates the [paired fingerprint comparisons](validation/paired_binary_count.csv) from the saved predictions.
+With openpyxl installed, both commands can also read the separately supplied supplementary workbook. Adjust the path to its location.
+
+```sh
+python verify_release.py --workbook "../Supplementary Material/NephroTox_Supplementary_Data.xlsx"
+python verify_model_metrics.py --workbook "../Supplementary Material/NephroTox_Supplementary_Data.xlsx"
+```
+
+The release check compares all 57,534 probabilities in `Data5 OOF Probabilities` and all 14,405 in `Data6 Test Probabilities` with the archived CSVs. The metrics check compares sample counts, ROC-AUC, average precision, Brier score and the four confusion-matrix counts with `TableS3A Fold Metrics` and `TableS7B All Performance`. The [workbook guide](WORKBOOK_MAP.md) lists the sources for each worksheet, including the seven descriptors in `Data4 Compound Descriptors`.
+
+The [archived verification record](validation/checkpoint_inference.json) reports checkpoint inference on two prespecified held-out compounds, NTX0052 and NTX0006, across all 43 models (86 predictions). Its separate CSV check covers 14,405 recorded probabilities for all 335 held-out compounds across the same 43 models. The following command regenerates the [paired fingerprint comparisons](validation/paired_binary_count.csv) from the saved predictions.
 
 ```sh
 python source/scripts/export_binary_count_tables.py --results reference/modeling --output source/results/fingerprint_comparisons
@@ -66,4 +75,6 @@ python source/scripts/export_binary_count_tables.py --results reference/modeling
 
 The [frozen protocol](reference/modeling/protocol.json) identifies the stratified random partitions and fixed configurations used for this manuscript.
 
-The [NephroTox online platform](https://nephro.toxic-ai.cn) uses the archived manuscript model artifacts from this study. The study dataset contains 1,673 compounds: 842 nephrotoxicity-positive and 831 reference-negative compounds. The manuscript evaluation used 1,338 development compounds and 335 held-out test compounds. The [model lock](reference/modeling/model_lock.json) records the identifiers and SHA-256 hashes of the 43 archived manuscript models included in this repository.
+The study dataset contains 1,673 compounds (842 nephrotoxicity-positive and 831 reference-negative). The manuscript evaluation used 1,338 development compounds and 335 held-out test compounds. The [model lock](reference/modeling/model_lock.json) records the identifiers and SHA-256 hashes of the 43 archived manuscript models.
+
+Equivalence between the [NephroTox online platform](https://nephro.toxic-ai.cn) and these archived models remains unverified because the checkpoints loaded by the running service have not been independently identified.

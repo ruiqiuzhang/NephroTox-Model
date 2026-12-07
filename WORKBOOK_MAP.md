@@ -25,9 +25,9 @@ For the development SHAP tables (Data7 and Data9), the archive supplies fold ass
 
 ### Verify the Data5 and Data6 probabilities
 
-The [archived release](https://github.com/ruiqiuzhang/NephroTox-Model/tree/4057be7a2934171cd3526fad1853b3cf3e0c3e4b) has a checksum manifest that includes the guide as it stood in that release. Run `python verify_release.py` in that snapshot to verify its files. Its optional `--workbook` check uses earlier tab names. The example below checks the submitted workbook directly.
+From the root of a complete checkout, run `python verify_release.py --workbook "../Supplementary Material/NephroTox_Supplementary_Data.xlsx"` with openpyxl installed. Set the path to the workbook's location. The command verifies the release files, then checks both probability sheets by compound ID and model ID against the archived reports.
 
-Run the following Python example from the complete repository root with the modeling dependencies installed. Set `workbook` to the submitted XLSX path. It reads both worksheets, aligns compound IDs and model IDs, and uses the archived verifier's absolute tolerance of `1e-12`.
+To inspect just the probability tables, run the following Python example from the same directory with the modeling dependencies installed. Set `workbook` to the submitted XLSX path. It uses the same absolute tolerance of `1e-12`.
 
 ```python
 from pathlib import Path
